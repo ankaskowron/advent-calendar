@@ -1,0 +1,275 @@
+:root {
+  --bg-1: #0f2a1f;
+  --bg-2: #123526;
+  --red: #c8102e;
+  --red-dark: #8e0b20;
+  --gold: #f2c14e;
+  --cream: #fff8ec;
+  --door-shadow: rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(90, 110, 200, .25), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 85% 100%, rgba(120, 60, 150, .18), transparent 70%),
+    linear-gradient(180deg, #050816 0%, #0b1433 45%, #16204a 100%);
+  background-color: #050816;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* ---------- starry night ---------- */
+.sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle var(--d, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+.star.big {
+  box-shadow: 0 0 6px 2px rgba(255, 255, 255, .55), 0 0 14px 4px rgba(170, 190, 255, .25);
+}
+@keyframes twinkle {
+  0%, 100% { opacity: var(--o, .8); transform: scale(1); }
+  50% { opacity: .15; transform: scale(.6); }
+}
+.moon {
+  position: absolute; top: 40px; right: 6vw;
+  width: 70px; height: 70px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbe8, #f3e6b5 60%, #d9c98f);
+  box-shadow: 0 0 40px 12px rgba(255, 244, 200, .25), 0 0 120px 40px rgba(255, 244, 200, .1);
+}
+.moon::after {
+  content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%;
+  top: 22px; left: 38px; background: rgba(200, 185, 130, .35);
+  box-shadow: -20px 18px 0 -3px rgba(200, 185, 130, .3);
+}
+.shooting {
+  position: absolute; top: 12%; left: -10%;
+  width: 120px; height: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), #fff);
+  transform: rotate(18deg);
+  opacity: 0;
+  animation: shoot 9s ease-in 3s infinite;
+}
+@keyframes shoot {
+  0% { opacity: 0; transform: translate(0, 0) rotate(18deg); }
+  2% { opacity: 1; }
+  8% { opacity: 0; transform: translate(55vw, 18vw) rotate(18deg); }
+  100% { opacity: 0; transform: translate(55vw, 18vw) rotate(18deg); }
+}
+@media (max-width: 560px) { .moon { width: 46px; height: 46px; top: 22px; } }
+@media (prefers-reduced-motion: reduce) { .star, .shooting { animation: none; } }
+
+/* ---------- header ---------- */
+header {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 28px 16px 4px;
+}
+h1 {
+  font-family: "Mountains of Christmas", cursive;
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  margin: 0;
+  color: var(--gold);
+  text-shadow: 0 3px 0 var(--red-dark), 0 8px 24px rgba(0,0,0,.4);
+}
+#subtitle { margin: 6px 0 0; font-size: 1.1rem; opacity: .9; }
+.status {
+  display: inline-block;
+  margin: 16px 0 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.1);
+  font-weight: 700;
+  font-size: .95rem;
+}
+
+/* ---------- grid ---------- */
+.grid {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 1500px;
+  margin: 20px auto 60px;
+  padding: 0 24px;
+}
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(4, 1fr); padding: 0 16px; } }
+@media (max-width: 560px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 10px; } }
+
+/* each cell = a frame with the door on top */
+.cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  perspective: 900px;
+  border-radius: 12px;
+  background: #07150f;               /* the "hole" behind the door */
+  box-shadow: inset 0 4px 12px rgba(0,0,0,.7);
+}
+
+/* what's behind the door (after opening) */
+.inside {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: radial-gradient(circle, #2b1a10, #0b0705);
+  color: var(--gold);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+.inside .play {
+  width: 52%; aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 0 0 6px rgba(200,16,46,.25), 0 6px 20px rgba(0,0,0,.5);
+  transition: transform .2s;
+}
+.inside .play svg { width: 42%; margin-left: 8%; }
+
+/* the door itself */
+.door {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  padding: 0; border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform .9s cubic-bezier(.3,1.4,.5,1), box-shadow .3s;
+  box-shadow: 0 6px 14px var(--door-shadow);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+  color: var(--cream);
+  font: inherit;
+}
+.door img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.door .num {
+  position: absolute; left: 8px; top: 6px;
+  font-family: "Mountains of Christmas", cursive;
+  font-size: clamp(1.5rem, 3.6vw, 2.3rem);
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,.8), 0 0 2px rgba(0,0,0,.9);
+}
+.door .lock {
+  position: absolute; right: 8px; bottom: 8px;
+  width: 28px; height: 28px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: rgba(0,0,0,.55);
+}
+.door .lock svg { width: 15px; height: 15px; fill: #fff; }
+/* "already opened" badge */
+.door .seen {
+  position: absolute; right: 8px; bottom: 8px;
+  width: 28px; height: 28px;
+  display: none; place-items: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #3a2410;
+  font-weight: 800; font-size: 15px; line-height: 1;
+  box-shadow: 0 2px 6px rgba(0,0,0,.5);
+}
+.cell.visited .door .seen { display: grid; }
+/* door knob */
+.door::after {
+  content: "";
+  position: absolute; right: 10px; top: 50%;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 1px 3px rgba(0,0,0,.6);
+}
+
+/* image missing -> show a fallback */
+.door.no-img img { display: none; }
+.door.no-img::before {
+  content: "🎄";
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-size: clamp(2rem, 5vw, 3rem);
+  opacity: .9;
+}
+
+/* states */
+.cell.locked .door { cursor: not-allowed; }
+.cell.locked .door img { filter: saturate(.9) brightness(.9); }
+.cell.today .door { box-shadow: 0 0 0 3px var(--gold), 0 0 24px rgba(242,193,78,.6); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 3px var(--gold), 0 0 40px rgba(242,193,78,.9); } }
+
+.cell.available:not(.opened) .door:hover { transform: rotateY(-12deg); }
+.cell.opened .door {
+  transform: rotateY(-105deg);
+  box-shadow: -6px 6px 16px var(--door-shadow);
+  pointer-events: none;
+}
+.cell.opened .inside { cursor: pointer; }
+.cell.opened .inside:hover .play { transform: scale(1.08); }
+
+.shake { animation: shake .45s; }
+@keyframes shake {
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+/* ---------- modal ---------- */
+.modal { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; }
+.modal[hidden] { display: none; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.75); }
+.modal-card {
+  position: relative;
+  width: min(820px, 100%);
+  background: var(--cream);
+  color: #2a1a12;
+  border-radius: 18px;
+  padding: 22px 22px 24px;
+  border: 4px solid var(--red);
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+  animation: pop .35s cubic-bezier(.3,1.4,.5,1);
+}
+@keyframes pop { from { transform: scale(.85); opacity: 0; } }
+.modal-close {
+  position: absolute; right: 10px; top: 6px;
+  border: 0; background: none;
+  font-size: 2rem; line-height: 1;
+  cursor: pointer; color: var(--red-dark);
+}
+.modal-day { margin: 0; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
+.modal-card h2 { margin: 4px 0 14px; font-family: "Mountains of Christmas", cursive; font-size: clamp(1.6rem, 4vw, 2.3rem); }
+.player { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player .empty { position: absolute; inset: 0; display: grid; place-content: center; color: #fff; text-align: center; padding: 20px; line-height: 1.5; }
+.player .empty p { margin: 6px 0; }
+.yt-link {
+  display: inline-block; margin-top: 6px;
+  padding: 10px 18px; border-radius: 999px;
+  background: var(--red); color: #fff; font-weight: 800; text-decoration: none;
+}
+.yt-link:hover { background: var(--red-dark); }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 20;
+  transform: translate(-50%, 140%);
+  background: #2a1a12; color: var(--cream);
+  padding: 12px 20px; border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+  transition: transform .3s;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}
+.toast.show { transform: translate(-50%, 0); }
