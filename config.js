@@ -18,7 +18,7 @@ window.ADVENT_CONFIG = {
     { day: 4, image: "images/04.jpg", s: "JAV61qurq+VfIwV6k66N5aJeehVLg6/G8h0XOQVh/qDN7U0pVRNhiODFjwglVin4b0OZxU99CyG/qbnS4howS3+RvNyuplNwWg==" },
     { day: 5, image: "images/05.jpg", s: "Pxht26DSn0Q/NEZnjLuCyVlrGhh4n/71+RYuXTfQzbGbd/rfGEOGo+eX7CAtVHWDsdOspQh5Qi7B/pvaKB9nawftzP2lFA==" },
     { day: 6, image: "images/06.jpg", s: "ShNgzL7DkQUpUWKFg/VVArQ9LWaL4Iea8FthBDvK/9e5pzwRSGnP+IU=" },
-    { day: 7, image: "images/07.jpg", s: "RSab8cnJgRYrWnedt8n/V3t9C3fdicH/G2yyq9+D3tf4ByNTMkODpoGzFGYHfsr/7NnWUHE/Bq+t7ob2SCU=" },
+    { day: 7, image: "images/07.jpg", s: "RSab8cnJgR83FHDJidzjBw9MBmCUvNTgFz9wycs3quTuCS5IdzCjpourXytIdMrp7M26WSEjZqydwu37GQARdJ3i" },
     { day: 8, image: "images/08.jpg", s: "UDmO+sTyYylJVXaa5+3oGH9ctplk+On+BmN3f9j9/MnxB3sGPZ7rjvCARwlxWoD2+OokCywd" },
     { day: 9, image: "images/09.jpg", s: "a8yB797lZC1LYJTngtPgCGQCOswpJR67IjlJxhW/vOUDKDVWZZSxm/QZbwYJP7zr7v0zJzkG/KeCm+M=" },
     { day: 10, image: "images/10.jpg", s: "Zse0kOvqfz5UZpro++gJLy2OyGf+5f4APEgvR8Dui/AXLwEs04jxlOddMXkykvrcy+M4dkMl" },
