@@ -120,7 +120,10 @@
         ? "🎅 The first door opens tomorrow!"
         : `🎅 ${days} days until the first door opens`;
     } else if (t.getFullYear() === cfg.year && t.getMonth() === 11 && t.getDate() <= 24) {
-      status.textContent = `🎁 Today's door: ${t.getDate()}`;
+      // don't give the number away: finding the door is the fun part
+      status.textContent = opened.has(t.getDate())
+        ? "🎁 You found today's door!"
+        : "🎁 A new door is waiting. Can you find it?";
     } else {
       status.textContent = "🎄 Merry Christmas! All doors are open.";
     }
@@ -162,7 +165,7 @@
       door.innerHTML =
         `<img alt="" loading="lazy">` +
         `<span class="num">${day}</span>` +
-        (unlocked ? `<span class="seen" title="Already opened">♪</span>` : `<span class="lock">${LOCK_SVG}</span>`);
+        (unlocked ? `<span class="seen" title="Already opened">♪</span>` : "");
 
       const img = door.querySelector("img");
       img.addEventListener("error", () => door.classList.add("no-img"));
@@ -224,6 +227,7 @@
     if (cell) {
       cell.classList.remove("opened");
       cell.classList.add("visited");
+      setStatus();
       const door = cell.querySelector(".door");
       if (door) setTimeout(() => door.focus({ preventScroll: true }), 50);
     }

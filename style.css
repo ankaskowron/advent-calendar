@@ -205,12 +205,12 @@ h1 {
 }
 
 /* states */
-.cell.locked .door { cursor: not-allowed; }
-.cell.locked .door img { filter: saturate(.9) brightness(.9); }
-.cell.today .door { box-shadow: 0 0 0 3px var(--gold), 0 0 24px rgba(242,193,78,.6); animation: pulse 2s ease-in-out infinite; }
+/* Locked and open doors look the same, so finding today's door is part of the fun.
+   Today's door only lights up once it has been found and played. */
+.cell.today.visited .door { box-shadow: 0 0 0 3px var(--gold), 0 0 24px rgba(242,193,78,.6); animation: pulse 2s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 3px var(--gold), 0 0 40px rgba(242,193,78,.9); } }
 
-.cell.available:not(.opened) .door:hover { transform: rotateY(-12deg); }
+.cell:not(.opened) .door:hover { transform: rotateY(-12deg); }
 .cell.opened .door {
   transform: rotateY(-105deg);
   box-shadow: -6px 6px 16px var(--door-shadow);
