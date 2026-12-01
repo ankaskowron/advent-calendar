@@ -189,96 +189,7 @@
       cell.append(inside, door);
       grid.append(cell);
     });
-    requestAnimationFrame(drawLights);
   }
-
-  // ---------- fairy-light chain ----------
-  // A string of lights runs from door 1 to door 2, 3 … in day order.
-  // It reaches today's door only after that door has been found, so it never gives it away.
-  const SVG_NS = "http://www.w3.org/2000/svg";
-  const BULB_COLORS = ["#ff4d5e", "#ffd25a", "#46e08a", "#5fb8ff", "#fff3d6", "#ff8fd0"];
-
-  function chainDays() {
-    const t = today();
-    let last;
-    if (t < unlockDate(1)) return [];
-    if (t.getFullYear() === cfg.year && t.getMonth() === 11 && t.getDate() <= 24) {
-      last = opened.has(t.getDate()) ? t.getDate() : t.getDate() - 1;
-    } else {
-      last = 24;
-    }
-    const days = [];
-    for (let d = 1; d <= last; d++) days.push(d);
-    return days;
-  }
-
-  function drawLights() {
-    let svg = grid.querySelector("svg.lights");
-    if (!svg) {
-      svg = document.createElementNS(SVG_NS, "svg");
-      svg.setAttribute("class", "lights");
-      svg.setAttribute("aria-hidden", "true");
-      grid.append(svg);
-    }
-    svg.innerHTML = "";
-    const days = chainDays();
-    if (!days.length) return;
-
-    const g = grid.getBoundingClientRect();
-    svg.setAttribute("viewBox", `0 0 ${g.width} ${g.height}`);
-    // The chain runs only through the gaps between doors, so it never covers a picture:
-    // along the gap above each door, then along gaps to the next door.
-    const gap = parseFloat(getComputedStyle(grid).columnGap) || 16;
-    const box = (d) => {
-      const r = cells[d].getBoundingClientRect();
-      return { l: r.left - g.left - gap / 2, r: r.right - g.left + gap / 2,
-               t: r.top - g.top - gap / 2, b: r.bottom - g.top + gap / 2 };
-    };
-
-    let dPath = "";
-    days.forEach((day, i) => {
-      const b = box(day);
-      if (i === 0) dPath += `M ${b.l} ${b.t}`;
-      else {
-        const prev = box(days[i - 1]);
-        // down/up the gap beside the previous door, then along the gap above the next door's row
-        dPath += ` L ${prev.l} ${b.t} L ${b.l} ${b.t}`;
-      }
-      // all the way round this door, back to its top-left corner
-      dPath += ` L ${b.r} ${b.t} L ${b.r} ${b.b} L ${b.l} ${b.b} L ${b.l} ${b.t}`;
-    });
-
-    const wire = document.createElementNS(SVG_NS, "path");
-    wire.setAttribute("d", dPath);
-    wire.setAttribute("class", "wire");
-    svg.append(wire);
-
-    const len = wire.getTotalLength();
-    const small = window.innerWidth < 560;
-    const step = small ? 12 : 17;
-    const taken = new Set(); // where wires overlap, don't stack bulbs on top of each other
-    for (let s = step / 2, i = 0; s < len; s += step) {
-      const p = wire.getPointAtLength(s);
-      const key = Math.round(p.x / (step * 0.6)) + "," + Math.round(p.y / (step * 0.6));
-      if (taken.has(key)) continue;
-      taken.add(key);
-      i++;
-      const c = document.createElementNS(SVG_NS, "circle");
-      c.setAttribute("cx", p.x.toFixed(1));
-      c.setAttribute("cy", p.y.toFixed(1));
-      c.setAttribute("r", small ? 2.4 : 3.4);
-      c.setAttribute("class", "bulb");
-      c.style.setProperty("--c", BULB_COLORS[i % BULB_COLORS.length]);
-      c.style.animationDelay = `${((i * 0.37) % 2.4).toFixed(2)}s`;
-      svg.append(c);
-    }
-  }
-
-  let lightsTimer;
-  new ResizeObserver(() => {
-    clearTimeout(lightsTimer);
-    lightsTimer = setTimeout(drawLights, 80);
-  }).observe(grid);
 
   function openModal(entry) {
     const data = songFor(entry);
@@ -318,7 +229,6 @@
       cell.classList.remove("opened");
       cell.classList.add("visited");
       setStatus();
-      drawLights();
       const door = cell.querySelector(".door");
       if (door) setTimeout(() => door.focus({ preventScroll: true }), 50);
     }
