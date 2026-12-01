@@ -241,8 +241,8 @@
       if (i === 0) dPath += `M ${b.l} ${b.t}`;
       else {
         const prev = box(days[i - 1]);
-        // along the gap above the previous door's row, then down/up the gap beside the next door
-        dPath += ` L ${b.l} ${prev.t} L ${b.l} ${b.t}`;
+        // down/up the gap beside the previous door, then along the gap above the next door's row
+        dPath += ` L ${prev.l} ${b.t} L ${b.l} ${b.t}`;
       }
       // all the way round this door, back to its top-left corner
       dPath += ` L ${b.r} ${b.t} L ${b.r} ${b.b} L ${b.l} ${b.b} L ${b.l} ${b.t}`;
