@@ -231,7 +231,8 @@
     const gap = parseFloat(getComputedStyle(grid).columnGap) || 16;
     const box = (d) => {
       const r = cells[d].getBoundingClientRect();
-      return { l: r.left - g.left - gap / 2, r: r.right - g.left + gap / 2, t: r.top - g.top - gap / 2 };
+      return { l: r.left - g.left - gap / 2, r: r.right - g.left + gap / 2,
+               t: r.top - g.top - gap / 2, b: r.bottom - g.top + gap / 2 };
     };
 
     let dPath = "";
@@ -243,7 +244,8 @@
         // along the gap above the previous door's row, then down/up the gap beside the next door
         dPath += ` L ${b.l} ${prev.t} L ${b.l} ${b.t}`;
       }
-      dPath += ` L ${b.r} ${b.t}`; // across the top of this door
+      // all the way round this door, back to its top-left corner
+      dPath += ` L ${b.r} ${b.t} L ${b.r} ${b.b} L ${b.l} ${b.b} L ${b.l} ${b.t}`;
     });
 
     const wire = document.createElementNS(SVG_NS, "path");
